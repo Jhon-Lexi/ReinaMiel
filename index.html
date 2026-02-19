@@ -10,11 +10,10 @@
     <title>ReinaMiel - Oro Líquido</title>
     
     <style>
-        html{
+        html {
             scroll-behavior: smooth;
         }
     </style>
-
 </head>
 
 <body>
@@ -31,7 +30,6 @@
                     <a href="/pages/contacto.html">Contacto</a>
                     <a href="#historia">Nuestra Historia</a>
                     <a href="#mision-vision">Misión y Visión</a>
-
                 </div>
             </div>
             <div class="btn-login" id="perfil-link">👤</div>
@@ -59,7 +57,7 @@
             </div>
         </section>
 
-        <section id="mision-vision"class="black-zone">
+        <section id="mision-vision" class="black-zone">
             <div class="contenedor-texto">
                 <div class="grid-info">
                     <div>
@@ -84,7 +82,140 @@
             <div class="redes">
                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="legales">
+                <p>© 2026 ReinaMiel - Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.waves.min.js"></script>
+
+    <script>
+        VANTA.WAVES({
+            el: "#fondo-miel",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xff8f00,
+            shininess: 90.00,
+            waveHeight: 15.00,
+            waveSpeed: 0.25,
+            zoom: 0.65
+        });
+
+        window.onload = () => {
+            const sesion = JSON.parse(localStorage.getItem('usuario_miel'));
+            const link = document.getElementById('perfil-link');
+            if (sesion && link) {
+                link.onclick = (e) => {
+                    e.preventDefault();
+                    if (sesion.rol === 'admin') {
+                        window.location.href = '/pages/admin.html';
+                    } else if (confirm("¿Cerrar sesión?")) {
+                        localStorage.removeItem('usuario_miel');
+                        window.location.reload();
+                    }
+                };
+            } else if (link) {
+                link.onclick = () => window.location.href = '/pages/login.html';
+            }
+        };
+    </script>
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/assets/img/logo-removebg-preview.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/index.css">
+    <title>ReinaMiel - Oro Líquido</title>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="fondo-miel"></div>
+
+    <header>
+        <div class="header-container">
+            <div class="nav-glass">
+                <div class="logo">
+                    <a href="/"><img src="/assets/img/logo-removebg-preview.png" class="logo-imagen" alt="Logo"></a>
+                </div>
+                <div class="menu-items">
+                    <a href="/pages/catalogo.html">Catálogo</a>
+                    <a href="/pages/contacto.html">Contacto</a>
+                    <a href="#historia">Nuestra Historia</a>
+                    <a href="#mision-vision">Misión y Visión</a>
+                </div>
+            </div>
+            <div class="btn-login" id="perfil-link">👤</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-titulo">
+                <h1>ReinaMiel</h1>
+                <p class="subtitulo">La esencia pura de la naturaleza en tu mesa</p>
+            </div>
+        </section>
+
+        <section id="historia" class="white-zone">
+            <div class="contenedor-texto">
+                <h2>Nuestra Historia</h2>
+                <p>En <strong>ReinaMiel</strong>, creemos que la apicultura es un arte que debe protegerse. Lo que
+                    comenzó como un pequeño proyecto familiar en 2020 se ha convertido en un referente de pureza y
+                    sostenibilidad. Trabajamos mano a mano con comunidades locales y apicultores apasionados para
+                    asegurar que cada frasco contenga no solo miel, sino el alma del campo.</p>
+                <p>Nuestros procesos respetan los ciclos naturales de las abejas. No utilizamos pesticidas ni azúcares
+                    añadidos. La transparencia es nuestro ingrediente principal, ofreciendo un producto honesto que
+                    fortalece tu salud y deleita tu paladar.</p>
+            </div>
+        </section>
+
+        <section id="mision-vision" class="black-zone">
+            <div class="contenedor-texto">
+                <div class="grid-info">
+                    <div>
+                        <h2>Misión</h2>
+                        <p>Fomentar un consumo consciente y saludable a través de la producción de miel de abeja 100%
+                            natural, garantizando el bienestar de las polinizadoras y el desarrollo justo de nuestra
+                            cadena de valor.</p>
+                    </div>
+                    <div>
+                        <h2>Visión</h2>
+                        <p>Consolidarnos como la marca de apicultura gourmet más respetada del país, liderando
+                            iniciativas de reforestación y educación ambiental para asegurar el futuro de las abejas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-contenedor">
+            <div class="redes">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
             </div>
             <div class="legales">
                 <p>© 2026 ReinaMiel - Todos los derechos reservados.</p>
