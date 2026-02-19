@@ -241,3 +241,31 @@
                 padding: 15px 25px;
             }
         }
+
+        .acciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-carrito {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1.3rem;
+    color: #333;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-carrito:hover {
+    transform: scale(1.1);
+}
